@@ -11,6 +11,7 @@
     button { background: #ff5d8f; color: #fff; font-weight: 700; cursor: pointer; }
     .hidden { display: none; }
     img { width: 100%; max-height: 680px; object-fit: cover; border-radius: 12px; margin: 14px 0 6px; display: none; }
+    .img-err { color: #ffb3c6; font-size: 14px; margin-top: 8px; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -28,6 +29,7 @@
     <h3 id="secTitle"></h3>
     <p id="secWish" style="white-space:pre-line;line-height:1.6;"></p>
     <img id="photo" alt="Anuvab & Bela Happy New Year 2027" />
+    <p id="imgErr" class="img-err"></p>
     <button id="lockBtn" type="button" style="background:#5a246e;">লক করো</button>
   </div>
 
@@ -61,7 +63,8 @@ Happy New Year 2027! 🥂
 
 ইতি,
 তোমার অনুভব 💝`,
-        photo: "1798563087598.jpg"
+        photo: "1798563087598.jpg",
+        version: "2027"
       }
     };
 
@@ -72,10 +75,23 @@ Happy New Year 2027! 🥂
       const d = CONFIG.newYear;
       document.getElementById("secTitle").textContent = d.title;
       document.getElementById("secWish").textContent = d.wish;
+
       const img = document.getElementById("photo");
+      const imgErr = document.getElementById("imgErr");
+      imgErr.textContent = "";
+
       if (d.photo && d.photo.trim()) {
-        img.src = d.photo.trim();
-        img.style.display = "block";
+        const cleanPath = d.photo.trim();
+        const sep = cleanPath.includes("?") ? "&" : "?";
+        img.onload = () => {
+          img.style.display = "block";
+          imgErr.textContent = "";
+        };
+        img.onerror = () => {
+          img.style.display = "none";
+          imgErr.textContent = "ছবি লোড হয়নি। রিপোজিটরিতে এই ফাইলটি আছে কি না চেক করো: " + cleanPath;
+        };
+        img.src = cleanPath + sep + "v=" + encodeURIComponent(d.version || "1");
       } else {
         img.style.display = "none";
       }
