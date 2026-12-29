@@ -9,8 +9,6 @@
     .card { max-width: 520px; margin: 24px auto; background: #3e164d; padding: 22px; border-radius: 16px; }
     input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: 0; font-size: 16px; box-sizing: border-box; }
     button { background: #ff5d8f; color: #fff; font-weight: 700; cursor: pointer; }
-    .tabs { display: flex; gap: 8px; margin: 14px 0; }
-    .tabs button { margin-top: 0; background: #5a246e; }
     .hidden { display: none; }
     img { width: 100%; border-radius: 12px; margin: 10px 0; display: none; }
   </style>
@@ -27,10 +25,6 @@
   <div class="card hidden" id="appBox">
     <h2 id="title"></h2>
     <p id="sub"></p>
-    <div class="tabs">
-      <button id="bTab" type="button">🎂 Birthday</button>
-      <button id="aTab" type="button">💍 Anniversary</button>
-    </div>
     <img id="photo" alt="Memory" />
     <h3 id="secTitle"></h3>
     <p id="secWish" style="white-space:pre-line;line-height:1.6;"></p>
@@ -42,14 +36,31 @@
       passcode: "bela2026",
       heading: "Anuvab ❤️ Bela",
       tagline: "তোমার জন্য বিশেষ শুভেচ্ছা",
-      birthday: {
-        title: "শুভ জন্মদিন, বেলা! 🎂",
-        wish: "তোমার হাসি আমাদের জীবনকে সবচেয়ে সুন্দর করে তোলে।",
-        photo: ""
-      },
-      anniversary: {
-        title: "শুভ অ্যানিভার্সারি! 💍",
-        wish: "একসাথে কাটানো প্রতিটি মুহূর্ত আমার জীবনের সেরা অধ্যায়।",
+      newYear: {
+        title: "Happy New Year 2027! 🥂",
+        wish: `প্রিয় বেলা, ✨
+
+Happy New Year 2027! 🥂
+
+ডিসেম্বরের সেই শুরু থেকেই আমার আকাশে অন্য আলো অচেনা প্রহরগুলো কীভাবে যে তোমার নামে বদলে গেল, তা আজও বিস্ময়। মান-অভিমান আর খুনসুটির ভেতর দিয়েই আমাদের এই এক বছরের মায়া আরও জমাট বেঁধেছে। 🌙
+
+সব অনুভূতি ভাষায় ধরে না, তবু ঝড়ে 
+তোমার ছায়া আর রোদে তোমার হাসিই আমার সবচেয়ে বড় আশ্রয়। নতুন ভোর আনুক সুস্থতা, প্রশান্তি আর অজস্র গল্প। 🕊️
+
+ভবিষ্যতের কল্পনায় আজও এক ছাদের নিচে আমাদের সংসার দূরত্ব বা ক্লান্তি যাই হোক, হাতটা যেন না ছাড়ে। 🕯️
+
+সব পণ শেষে একটাই চাওয়া, পাশাপাশি থাকা। আজকের স্পর্শই একদিন পূর্ণতা পাক আমাদের ঘর বাঁধার স্বপ্নে। 💍
+
+সাল বদলায়, তবু তোমায় জড়ানোর গভীরতা বাড়ে, তোমার হাসিতেই আমার নতুন বছরের প্রথম নিশ্বাস। 💫
+
+নতুন বছর দিক অশেষ স্থিরতা, স্বপ্ন ছোঁয়ার জোর আর নিশ্চিন্ত দুপুরের অবসর। অভিমান এলেও না-বলা দূরত্বে হারাব না আগে হাতটা আমিই বাড়াব। 🌹
+
+সময়ের কাঁটা ঘোরার আগেই রেখে যাই: পুরোনো অধ্যায় তোমার, নতুন পাতাও তোমার, বাকি সময়টুকুও একান্তই তোমার। 🫶
+
+প্রতিটি সকাল ফোটাক তোমার হাসি; ভালো থেকো, যত্নে থেকো। 🤍
+
+ইতি,
+তোমার অনুভব 💝`,
         photo: ""
       }
     };
@@ -57,8 +68,8 @@
     document.getElementById("title").textContent = CONFIG.heading;
     document.getElementById("sub").textContent = CONFIG.tagline;
 
-    function showTab(key) {
-      const d = CONFIG[key];
+    function showNewYear() {
+      const d = CONFIG.newYear;
       document.getElementById("secTitle").textContent = d.title;
       document.getElementById("secWish").textContent = d.wish;
       const img = document.getElementById("photo");
@@ -72,16 +83,15 @@
 
     document.getElementById("openBtn").onclick = () => {
       if (document.getElementById("pass").value === CONFIG.passcode) {
+        document.getElementById("err").textContent = "";
         document.getElementById("lockBox").classList.add("hidden");
         document.getElementById("appBox").classList.remove("hidden");
-        showTab("birthday");
+        showNewYear();
       } else {
         document.getElementById("err").textContent = "পাসকোড মেলেনি।";
       }
     };
 
-    document.getElementById("bTab").onclick = () => showTab("birthday");
-    document.getElementById("aTab").onclick = () => showTab("anniversary");
     document.getElementById("lockBtn").onclick = () => {
       document.getElementById("pass").value = "";
       document.getElementById("appBox").classList.add("hidden");
